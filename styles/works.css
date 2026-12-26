@@ -1,0 +1,60 @@
+.navbar {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  padding: 2rem;
+  backdrop-filter: blur(15px);
+  color: var(--accent-color);
+  z-index: 100;
+  position: fixed;
+  top: 0;
+}
+
+.navbar-btn-container {
+  margin-left: auto;
+}
+
+#showreel {
+  width: 80%;
+  border-radius: 25px;
+}
+.info {
+  overflow: hidden;
+  width: 100%;
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+}
+
+.marquee-container {
+  width: 100%;
+  overflow: hidden;
+  width: 105vw;
+}
+
+.marquee-track {
+  display: flex;
+  width: 105vw;
+}
+
+.marquee-content {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.marquee-content .t {
+  line-height: 1;
+  font-style: italic;
+  color: var(--accent-color);
+  margin: 0px 15px;
+}
+
+.marquee-dot {
+  font-size: 6vw;
+  margin: auto;
+  color: var(--accent-color);
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}

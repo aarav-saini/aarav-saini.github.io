@@ -1,17 +1,13 @@
 console.log("JS loaded");
-// Initialize a new Lenis instance for smooth scrolling
+
 const lenis = new Lenis();
 
-// Synchronize Lenis scrolling with GSAP's ScrollTrigger plugin
 lenis.on("scroll", ScrollTrigger.update);
 
-// Add Lenis's requestAnimationFrame (raf) method to GSAP's ticker
-// This ensures Lenis's smooth scroll animation updates on each GSAP tick
 gsap.ticker.add((time) => {
-  lenis.raf(time * 1000); // Convert time from seconds to milliseconds
+  lenis.raf(time * 1000);
 });
 
-// Disable lag smoothing in GSAP to prevent any delay in scroll animations
 gsap.ticker.lagSmoothing(0);
 
 gsap.fromTo(
@@ -26,6 +22,8 @@ gsap.fromTo(
     repeat: -1,
   },
 );
+
+ScrollTrigger.config({ ignoreMobileResize: true });
 
 document
   .querySelectorAll(".navbar-modal-panel1 > *")
@@ -73,15 +71,63 @@ function closeMenu() {
   }
 }
 
+const navbarHeight = document.querySelector(".navbar").offsetHeight;
+
+gsap.set(".sect", {
+  paddingTop: "calc(" + navbarHeight + "px + 2rem)",
+});
+
+let pending = null;
+
+function scrollToPending() {
+  if (pending !== null) lenis.scrollTo(pending);
+  pending = null;
+}
+
 function goto(section) {
-  const targetSection = document.getElementById(section);
+  const target = document.getElementById(section);
+  if (!target) return;
 
-  if (targetSection) {
+  pending = target;
+  if (section === "hero") {
+    pending = 0;
+  } else if (section === "works") {
+    const st = worksTimeline.scrollTrigger;
+    pending =
+      st.start + (st.end - st.start) * (revealTime / worksTimeline.duration());
+  } else if (section === "about") {
+    pending = aboutTimeline.scrollTrigger.start;
+  }
+
+  // menu already fully closed: scroll now
+  if (menuTimeline.progress() === 0) {
+    scrollToPending();
+  } else {
     closeMenu();
-
-    menuTimeline.eventCallback("onReverseComplete", () => {
-      gsap.set(menu, { display: "none" });
-      lenis.scrollTo(targetSection);
-    });
   }
 }
+
+menuTimeline.eventCallback("onReverseComplete", () => {
+  gsap.set(menu, { display: "none" });
+  scrollToPending();
+});
+
+const modal = document.querySelector(".navbar-modal");
+
+document.querySelectorAll(".wave-text").forEach((text) => {
+  const split = SplitText.create(text, {
+    type: "chars",
+    charsClass: "char",
+  });
+
+  gsap.to(split.chars, {
+    scaleX: 1.2,
+    duration: 2,
+    stagger: {
+      each: 0.12,
+      repeat: -1,
+      yoyo: true,
+    },
+    ease: "sine.inOut",
+  });
+});

@@ -4,10 +4,11 @@
   --body-font: Jost;
 }
 
-* {
+*,
+*::before,
+*::after {
   box-sizing: border-box;
 }
-
 @font-face {
   font-family: "Archivo";
   src: url("../assets/fonts/ArchivoBlack-Regular.ttf") format("truetype");
@@ -20,7 +21,7 @@
 
 body {
   font-family: var(--body-font);
-  background-color: black;
+  background-color: rgb(20, 19, 19);
   color: #ffffff;
   margin: 0;
   padding: 0;
@@ -29,7 +30,6 @@ body {
 .t {
   font-size: clamp(14px, 28px + 6vh, 90px);
   font-family: var(--title-font);
-  color: var(--accent-color);
 }
 
 .hero {
@@ -40,7 +40,7 @@ body {
 }
 
 .sect {
-  height: 100vh;
+  min-height: 100vh;
   padding: 5rem;
 }
 
@@ -149,4 +149,18 @@ html.lenis body {
   justify-content: space-around;
   align-items: center;
   writing-mode: vertical-rl;
+}
+
+.wave-text {
+  display: inline-block;
+  white-space: pre;
+}
+
+.wave-text .char {
+  display: inline-block;
+  transform-origin: center;
+}
+
+a {
+  text-decoration: none;
 }
