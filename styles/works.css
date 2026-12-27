@@ -1,0 +1,99 @@
+.navbar {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  padding: 2rem;
+  backdrop-filter: blur(15px);
+  color: var(--accent-color);
+  z-index: 100;
+  position: fixed;
+  top: 0;
+}
+
+.navbar-btn-container {
+  margin-left: auto;
+}
+
+#showreel {
+  width: 80%;
+  border-radius: 25px;
+}
+.info {
+  overflow: hidden;
+  width: 100%;
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+}
+
+.marquee-container {
+  width: 100%;
+  overflow: hidden;
+  width: 105vw;
+  padding-bottom: 15px;
+}
+
+.marquee-track {
+  display: flex;
+  width: 105vw;
+}
+
+.marquee-content {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.marquee-content .t {
+  line-height: 1;
+  font-style: italic;
+  color: var(--accent-color);
+  margin: 0px 15px;
+}
+
+.marquee-dot {
+  font-size: 6vw;
+  margin: auto;
+  color: var(--accent-color);
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.info_inner {
+  font-size: 1.25rem;
+  padding: 5rem;
+}
+
+.open-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 48px;
+  padding: 0.75rem 1.5rem;
+  border: 2px solid var(--accent-color);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--accent-color);
+  font:
+    1.25rem Jost,
+    sans-serif;
+  cursor: pointer;
+}
+
+.open-btn:hover,
+.open-btn:focus-visible {
+  background: var(--accent-color);
+  color: #000;
+}
+
+.material-symbols-rounded {
+  width: 1.5rem;
+  height: 1.5rem;
+  object-fit: contain;
+}
+
+.open-btn:hover .material-symbols-rounded,
+.open-btn:focus-visible .material-symbols-rounded {
+  filter: brightness(0);
+}
