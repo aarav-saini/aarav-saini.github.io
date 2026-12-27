@@ -3,7 +3,10 @@
   --title-font: sans-serif;
   --body-font: Jost;
 }
-
+html,
+body {
+  overflow-x: clip;
+}
 *,
 *::before,
 *::after {
@@ -40,7 +43,6 @@ body {
 }
 
 .sect {
-  min-height: 100vh;
   padding: 5rem;
 }
 
@@ -163,4 +165,68 @@ html.lenis body {
 
 a {
   text-decoration: none;
+  color: inherit;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+
+  :root {
+    --vt-time: 0.7s;
+    --vt-ease: cubic-bezier(0.76, 0, 0.24, 1);
+  }
+
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    mix-blend-mode: normal;
+  }
+
+  ::view-transition-old(root) {
+    animation: var(--vt-time) var(--vt-ease) both recede;
+  }
+
+  ::view-transition-new(root) {
+    z-index: 1;
+    box-shadow: -4px 0 0 var(--accent-color);
+    animation: var(--vt-time) var(--vt-ease) both cover;
+  }
+
+  :root:active-view-transition-type(back)::view-transition-old(root) {
+    z-index: 2;
+    box-shadow: -4px 0 0 var(--accent-color);
+    animation-name: uncover;
+  }
+
+  :root:active-view-transition-type(back)::view-transition-new(root) {
+    box-shadow: none;
+    animation-name: return;
+  }
+}
+
+@keyframes cover {
+  from {
+    transform: translateX(100%);
+  }
+}
+
+@keyframes recede {
+  to {
+    transform: translateX(-25%);
+    filter: brightness(0.35);
+  }
+}
+
+@keyframes uncover {
+  to {
+    transform: translateX(100%);
+  }
+}
+
+@keyframes return {
+  from {
+    transform: translateX(-25%);
+    filter: brightness(0.35);
+  }
 }

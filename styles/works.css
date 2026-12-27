@@ -29,6 +29,7 @@
   width: 100%;
   overflow: hidden;
   width: 105vw;
+  padding-bottom: 15px;
 }
 
 .marquee-track {
@@ -57,4 +58,42 @@
   display: flex;
   align-items: center;
   justify-content: center;
+}
+
+.info_inner {
+  font-size: 1.25rem;
+  padding: 5rem;
+}
+
+.open-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 48px;
+  padding: 0.75rem 1.5rem;
+  border: 2px solid var(--accent-color);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--accent-color);
+  font:
+    1.25rem Jost,
+    sans-serif;
+  cursor: pointer;
+}
+
+.open-btn:hover,
+.open-btn:focus-visible {
+  background: var(--accent-color);
+  color: #000;
+}
+
+.material-symbols-rounded {
+  width: 1.5rem;
+  height: 1.5rem;
+  object-fit: contain;
+}
+
+.open-btn:hover .material-symbols-rounded,
+.open-btn:focus-visible .material-symbols-rounded {
+  filter: brightness(0);
 }

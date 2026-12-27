@@ -99,7 +99,6 @@ function goto(section) {
     pending = aboutTimeline.scrollTrigger.start;
   }
 
-  // menu already fully closed: scroll now
   if (menuTimeline.progress() === 0) {
     scrollToPending();
   } else {
@@ -130,4 +129,12 @@ document.querySelectorAll(".wave-text").forEach((text) => {
     },
     ease: "sine.inOut",
   });
+});
+
+addEventListener("pagereveal", (e) => {
+  const a = window.navigation?.activation;
+  if (!e.viewTransition || !a?.from || !a.entry) return;
+  if (a.navigationType === "traverse" && a.entry.index < a.from.index) {
+    e.viewTransition.types.add("back");
+  }
 });

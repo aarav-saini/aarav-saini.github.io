@@ -167,7 +167,7 @@
   }
 
   .sect {
-    min-height: 100svh;
+    min-height: 100vh;
     padding: 1.5rem;
   }
   .sect > h1 {

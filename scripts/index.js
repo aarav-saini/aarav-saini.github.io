@@ -101,7 +101,7 @@ worksTimeline.to({}, { duration: 0.5 });
 const hoverImage = document.querySelector(".works-hover-image");
 const images = gsap.utils.toArray(".works-hover-image img");
 const cards = gsap.utils.toArray(".works-card");
-const cardLinks = ["/works/shadow", "https://example.com/contact"];
+const cardLinks = ["/works/shadow", "/#contact"];
 
 gsap.set(hoverImage, {
   autoAlpha: 0,
@@ -168,7 +168,7 @@ function hideHover(instant = false) {
 cards.forEach((card, index) => {
   const title = card.querySelector("h1");
 
-  card.addEventListener("click", () => window.open(cardLinks[index]));
+  card.addEventListener("click", () => window.open(cardLinks[index], '_self'));
 
   title.addEventListener("pointermove", (e) => {
     if (e.pointerType === "touch") return;
@@ -190,9 +190,8 @@ window.addEventListener(
   "scroll",
   () => {
     if (!activeTitle) return;
-    const scrollingUp = worksTimeline.scrollTrigger.direction === -1;
     const under = document.elementFromPoint(pointerX, pointerY);
-    if (scrollingUp || !activeTitle.contains(under)) hideHover(true);
+    if (!animationDone() || !activeTitle.contains(under)) hideHover(true);
   },
   { passive: true },
 );
@@ -233,4 +232,19 @@ window.addEventListener("resize", () => {
 });
 
 document.fonts.ready.then(sizeContact);
+
+ScrollTrigger.addEventListener("scrollEnd", () => {
+  const st = worksTimeline.scrollTrigger;
+  if (!st.isActive) return;
+
+  const revealAt = revealTime / worksTimeline.duration();
+  const revealed = st.progress >= revealAt;
+  const nearlyThere = st.direction === 1 && st.progress > 0.6;
+
+  if ((revealed || nearlyThere) && st.progress < 0.995) {
+    lenis.scrollTo(st.end - 1, { duration: 0.6 });
+  }
+});
+
 ScrollTrigger.refresh();
+

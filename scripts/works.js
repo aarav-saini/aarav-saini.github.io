@@ -40,8 +40,9 @@ gsap.fromTo(
     scrollTrigger: {
       trigger: ".marquee-container",
       start: "top 120%",
-      end: "top 40%",
+      end: "max",
       scrub: true,
+      invalidateOnRefresh: true,
     },
   },
 );
@@ -58,8 +59,9 @@ gsap.fromTo(
     scrollTrigger: {
       trigger: ".marquee-container",
       start: "top 80%",
-      end: "bottom 100px",
+      end: "max",
       scrub: true,
+      invalidateOnRefresh: true,
     },
   },
 );
